@@ -7,11 +7,19 @@ defmodule ZeroCam.Application do
 
   @impl true
   def start(_type, _args) do
+    port = Application.get_env(:zero_cam, :http_port, 4000)
+
     children =
       [
         # Children for all targets
         # Starts a worker by calling: ZeroCam.Worker.start_link(arg)
         # {ZeroCam.Worker, arg},
+        # Start the CameraService GenServer
+        ZeroCam.CameraService,
+        {
+          Bandit,
+          plug: ZeroCam.Router, scheme: :http, port: port
+        }
       ] ++ target_children()
 
     # See https://hexdocs.pm/elixir/Supervisor.html

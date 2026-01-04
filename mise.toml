@@ -11,4 +11,17 @@ NERVES_WIFI_PSK = "orange-buffoon-2-prison"
 description = "Run tests on the host"
 env = { MIX_TARGET = "host" }
 run = "mix nerves.info && mix test"
-dir = "./sensor_hub"
+
+[tasks.host]
+description = "Run app on the host"
+env = { MIX_TARGET = "host" }
+run = "iex -S mix"
+
+[tasks.build]
+description = "Build the ZeroCam App"
+run = "mix firmware"
+
+[tasks.deploy]
+description = "Deploy to the rpi0 at zerocam.local"
+run = "mix upload zerocam.local"
+depends = ["build"]

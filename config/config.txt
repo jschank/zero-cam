@@ -1,0 +1,8 @@
+# Enable the camera interface
+camera_auto_detect=1
+# start_x=1
+# gpu_mem=128
+# Load the imx219 overlay
+dtoverlay=imx219
+gpu_mem=64
+

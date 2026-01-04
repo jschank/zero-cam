@@ -17,6 +17,7 @@ config :nerves, :firmware, rootfs_overlay: "rootfs_overlay"
 # See https://reproducible-builds.org/docs/source-date-epoch/ for more information
 
 config :nerves, source_date_epoch: "1767478242"
+config :zero_cam, :http_port, 4000
 
 if Mix.target() == :host do
   import_config "host.exs"
