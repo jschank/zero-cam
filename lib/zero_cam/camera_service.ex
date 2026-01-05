@@ -11,7 +11,7 @@ defmodule ZeroCam.CameraService do
     # Start rpicam-vid listening on 8554
     # --inline is required for VLC to decode the stream if it joins late
     # cmd = "rpicam-vid -t 0 --inline --listen -o tcp://0.0.0.0:8554 --width 1280 --height 720 --nopreview"
-    cmd = "rpicam-vid -t 0 --codec h264 --inline --listen -o tcp://0.0.0.0:8554 --width 1920 --height 1080 --framerate 30 --nopreview"
+    cmd = "rpicam-vid -t 0 --codec h264 --inline --listen -o tcp://0.0.0.0:8554 --width 1280 --height 720 --framerate 25 --bitrate 4000000 --denoise cdn_off --nopreview"
 
     port = Port.open({:spawn, cmd}, [:binary])
     Logger.info("CameraService started rpicam-vid on port 8554")
